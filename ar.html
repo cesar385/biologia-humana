@@ -10,35 +10,45 @@ h1{font-size:27px;line-height:1.05;margin:0 0 6px;font-stretch:88%;font-weight:7
 #bar{position:absolute;left:12px;top:12px;display:flex;gap:7px}#bar button{font:inherit;font-weight:700;min-width:48px;min-height:48px;padding:6px 14px;border-radius:10px;border:1.5px solid #6a4650;background:#1b0d12d9;color:#fff;cursor:pointer}#mas,#men{font-size:24px!important;line-height:1}#bar button[aria-pressed=true]{background:#fff;color:#1b0d12}#ay{position:absolute;left:12px;right:70px;top:70px;margin:0;padding:8px 12px;border-radius:8px;background:#1b0d12d9;font-size:15px}
 #qr{background:#fff;padding:10px;border-radius:8px;width:190px;display:block;margin:0 0 10px}#no{margin:12px 0;padding:12px;border-radius:8px;background:#4b2c34}[hidden]{display:none!important}
 @media(max-width:860px){body{grid-template-columns:minmax(0,1fr)}model-viewer{height:58dvh}aside{height:auto;overflow:visible;padding:16px}}
+#tira{position:absolute;left:0;right:0;bottom:80px;display:flex;gap:7px;overflow-x:auto;padding:4px 12px;scrollbar-width:none;touch-action:pan-x}#tira.ra{bottom:24px}#tira button{flex:none;font:inherit;font-weight:650;min-height:48px;padding:6px 14px;border-radius:10px;border:1.5px solid #6a4650;background:#1b0d12d9;color:#fff;cursor:pointer}#tira button[aria-pressed=true]{background:#fff;color:#1b0d12}
+@media(min-width:861px){#tira:not(.ra){display:none}}@media(max-width:860px){#b{display:none}model-viewer{height:72dvh}}
 </style></head><body>
-<main><model-viewer id="m" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="0.6" environment-image="neutral" exposure="1.1" interaction-prompt="none" min-camera-orbit="auto auto 4%" max-camera-orbit="auto auto 160%" min-field-of-view="6deg"><div id="bar"><button id="mas" aria-label="Acercar">+</button><button id="men" aria-label="Alejar">−</button><button id="piel" aria-pressed="true">Piel</button></div><p id="ay" hidden>Pellizcá con dos dedos para agrandar o achicar. Cerca del 100 % vuelve solo al tamaño real.</p><button slot="ar-button" id="ar">Ver en tamaño real</button></model-viewer></main>
+<main><model-viewer id="m" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="0.6" environment-image="neutral" exposure="1.1" interaction-prompt="none" min-camera-orbit="auto auto 4%" max-camera-orbit="auto auto 160%" min-field-of-view="6deg"><div id="bar"><button id="mas" aria-label="Acercar">+</button><button id="men" aria-label="Alejar">−</button><button id="con" aria-pressed="false">Con mi tema</button></div><div id="tira" role="group" aria-label="Elegir sistema"></div><p id="ay" hidden>Pellizcá con dos dedos para agrandar o achicar. Cerca del 100 % vuelve solo al tamaño real.</p><button slot="ar-button" id="ar">Ver en tamaño real</button></model-viewer></main>
 <aside><p><a href="./#mapas">Volver al plan</a></p><h1>Cuerpo en tamaño real</h1><p id="d" aria-live="polite"></p>
 <div class="row" id="b"></div>
 <p id="no" role="status" hidden></p>
 <div id="pc" hidden><h2>Abrilo en el celular</h2><img id="qr" alt="Código QR de este modelo"><p class="nota">Apuntá la cámara a este código y tocá el enlace que aparece. <a href="pdf/codigos-tamano-real.pdf" target="_blank" rel="noopener">Imprimir todos los códigos</a></p></div>
-<h2>Cómo se usa</h2><ol><li>Tocá «Ver en tamaño real» y permití el uso de la cámara.</li><li>Mové despacio el celular apuntando al piso o a la mesa, con buena luz.</li><li>Cuando aparece el modelo, arrastralo para ubicarlo y girarlo. Caminá alrededor para verlo de cada lado.</li><li>Para agrandarlo o achicarlo, pellizcá con dos dedos. También podés acercarte caminando.</li></ol>
-<p class="nota" style="margin-top:12px">Para el cuerpo entero dejá unos 2 metros libres. Los órganos sueltos van bien sobre una mesa. Arranca siempre en tamaño real; si lo cambiaste, salí y volvé a entrar para recuperarlo. Los modelos no llevan nombres. No se incluyen el nervio frénico ni los vasos linfáticos.</p>
-<p class="nota">Cuerpo masculino. Los pulmones son aproximados. Modelos: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, preparados por Human Atlas y Dagno; simplificados y coloreados. Médula y nervios: <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (G. Kervyn y M. Zielinski), vía Anatomed, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, adaptados a este cuerpo.</p></aside>
+<h2>Cómo se usa</h2><ol><li>Tocá «Ver en tamaño real» y permití el uso de la cámara.</li><li>Mové despacio el celular apuntando al piso o a la mesa, con buena luz.</li><li>Cuando aparece el modelo, arrastralo para ubicarlo y girarlo. Caminá alrededor para verlo de cada lado.</li><li>Para agrandarlo o achicarlo, pellizcá con dos dedos. También podés acercarte caminando.</li><li>Tocá otro sistema para cambiar los órganos. Si con la cámara abierta no ves los botones, salí, elegí el sistema y volvé a entrar.</li></ol>
+<p class="nota" style="margin-top:12px">Para el cuerpo entero dejá unos 2 metros libres. El cuerpo mide 1,72 m y siempre se ve entero, con la piel transparente. «Con mi tema» suma circulatorio y respiratorio al sistema elegido. Arranca siempre en tamaño real; si lo cambiaste, salí y volvé a entrar para recuperarlo. Los modelos no llevan nombres. No se incluyen el nervio frénico ni los vasos linfáticos.</p>
+<p class="nota">Cuerpo masculino. Los pulmones y la tiroides son aproximados. Modelos: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, preparados por Human Atlas y Dagno; hígado, vía open-anatomy-3d, CC BY 4.0; simplificados y coloreados. Médula y nervios: <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (G. Kervyn y M. Zielinski), vía Anatomed, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, adaptados a este cuerpo.</p></aside>
 <script>
 const L={
-tema:['Mi tema','Circulatorio y respiratorio completos, con el diafragma. El modelo mide 1,72 m de alto.'],
-'tema-nervioso':['Con el nervioso','Tu tema con el encéfalo, la médula espinal y los principales nervios. Mide 1,72 m de alto.'],
-'tema-esqueleto':['Con el esqueleto','Tu tema dentro de los huesos. Mide 1,72 m de alto.'],
-corazon:['Corazón','Corazón con coronarias y grandes vasos. Con los vasos mide unos 18 cm de alto.'],
-respiratorio:['Pulmones','Laringe, tráquea, bronquios, pulmones, corazón y diafragma. Mide unos 45 cm de alto.'],
-urinario:['Riñones','Riñones, uréteres, vejiga, uretra y suprarrenales, con la aorta y la cava. Mide unos 48 cm de alto.']};
-const $=i=>document.getElementById(i),m=$('m');
-$('b').innerHTML=Object.keys(L).map(k=>`<button data-k="${k}">${L[k][0]}</button>`).join('');
-function ver(k){m.src=`3d/ar/${k}.glb?v=2`;m.alt='Modelo 3D: '+L[k][1];m.cameraOrbit='0deg 85deg auto';m.cameraTarget='auto auto auto';m.jumpCameraToGoal?.();$('d').textContent=L[k][1];$('qr').src=`3d/ar/qr-${k}.svg`;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));history.replaceState(null,'','?m='+k)}
-$('b').onclick=e=>{const k=e.target.dataset.k;if(k)ver(k)};
-const q=new URLSearchParams(location.search).get('m');ver(Object.hasOwn(L,q)?q:'tema');
+tema:['Mi tema','Circulatorio y respiratorio juntos.'],
+circulatorio:['Circulatorio','Corazón, arterias y venas.'],
+respiratorio:['Respiratorio','Laringe, tráquea, bronquios, pulmones y diafragma.'],
+nervioso:['Nervioso','Encéfalo, médula espinal y principales nervios.'],
+endocrino:['Endocrino','Hipófisis, pineal, tiroides, timo, suprarrenales, páncreas y testículos.'],
+linfatico:['Linfático','Timo y bazo. El modelo no incluye los nódulos ni los vasos linfáticos.'],
+digestivo:['Digestivo','Lengua, glándulas salivales, faringe, esófago, estómago, hígado, vesícula, páncreas e intestinos.'],
+urinario:['Urinario','Riñones, uréteres, vejiga y uretra.'],
+reproductor:['Reproductor','Testículos, epidídimos, conductos deferentes, vesículas seminales, próstata y pene.'],
+muscular:['Muscular','Músculos del cuerpo; el modelo no incluye los de la cara. Con tu tema se ven solo los del lado izquierdo, para no taparlo.'],
+esqueletico:['Esquelético','Los huesos de todo el cuerpo.'],
+tegumentario:['Tegumentario','La piel que cubre todo el cuerpo.']};
+const VIEJOS={'tema-nervioso':['nervioso',1],'tema-esqueleto':['esqueletico',1],corazon:['circulatorio',0]},SOLOS=['tema','circulatorio','respiratorio','tegumentario'];
+const $=i=>document.getElementById(i),m=$('m');let ayv=false,act='tema',con=false,pide='';
+$('b').innerHTML=$('tira').innerHTML=Object.keys(L).map(k=>`<button data-k="${k}">${L[k][0]}</button>`).join('');
+function centra(){const t=$('tira'),b=t.querySelector(`[data-k=${act}]`);t.scrollLeft=b.offsetLeft-(t.clientWidth-b.offsetWidth)/2}
+function ver(k){act=k;const j=con&&!SOLOS.includes(k);pide=`3d/ar/${k}${j?'-tema':''}.glb?v=3`;m.src=pide;m.alt='Cuerpo entero con piel. '+L[k][1];$('con').hidden=SOLOS.includes(k);$('con').setAttribute('aria-pressed',con);
+$('d').textContent=L[k][1]+(j?' Junto con circulatorio y respiratorio.':'');$('qr').src=`3d/ar/qr-${k}.svg`;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));centra();history.replaceState(null,'','?m='+k+(j?'&t=1':''))}
+$('b').onclick=$('tira').onclick=e=>{const k=e.target.dataset.k;if(k)ver(k)};$('con').onclick=()=>{con=!con;ver(act)};
+{const p=new URLSearchParams(location.search);let q=p.get('m');con=p.has('t');if(Object.hasOwn(VIEJOS,q)){con=!!VIEJOS[q][1];q=VIEJOS[q][0]}m.cameraOrbit='0deg 85deg auto';ver(Object.hasOwn(L,q)?q:'tema')}
 const cel=matchMedia('(pointer:coarse)').matches;$('pc').hidden=cel;
-let piel=true;function pp(){const x=m.model?.materials.find(x=>x.name==='Piel');$('piel').hidden=!x;x?.pbrMetallicRoughness.setBaseColorFactor([...x.pbrMetallicRoughness.baseColorFactor.slice(0,3),piel?.2:0]);$('piel').setAttribute('aria-pressed',piel)}
-$('piel').onclick=()=>{piel=!piel;pp()};$('mas').onclick=()=>m.zoom(3);$('men').onclick=()=>m.zoom(-3);$('bar').addEventListener('beforexrselect',e=>e.preventDefault());
+$('mas').onclick=()=>m.zoom(3);$('men').onclick=()=>m.zoom(-3);for(const x of['bar','tira'])$(x).addEventListener('beforexrselect',e=>e.preventDefault());
 function no(t){$('no').textContent=t;$('no').hidden=false}
-m.addEventListener('load',()=>{pp();window.listo=(window.listo||0)+1;$('no').hidden=true;if(cel&&!m.canActivateAR)setTimeout(()=>{if(!m.canActivateAR)no('Este celular o navegador no permite ver el modelo en tu espacio. En Android probá con Chrome y los Servicios de Google Play para RA; en iPhone, con Safari. Igual podés girarlo acá.')},1500)});
+m.addEventListener('load',()=>{centra();window.listo=(window.listo||0)+1;$('no').hidden=true;if(cel&&!m.canActivateAR)setTimeout(()=>{if(!m.canActivateAR)no('Este celular o navegador no permite ver el modelo en tu espacio. En Android probá con Chrome y los Servicios de Google Play para RA; en iPhone, con Safari. Igual podés girarlo acá.')},1500)});
 m.addEventListener('error',()=>no('No se pudo cargar el modelo. Revisá la conexión y volvé a abrir la página.'));
-m.addEventListener('ar-status',e=>{const s=e.detail.status;if(s!=='failed'){const en=s!=='not-presenting';$('mas').hidden=$('men').hidden=en;$('ay').hidden=s!=='object-placed'}if(e.detail.status==='failed')no('No se pudo abrir la cámara en tamaño real. Revisá el permiso de cámara y volvé a intentar.')});
+m.addEventListener('ar-status',e=>{const s=e.detail.status;if(s!=='failed'){const en=s!=='not-presenting';$('mas').hidden=$('men').hidden=en;$('tira').classList.toggle('ra',en);$('ay').hidden=s!=='object-placed'||ayv;if(s==='object-placed'){ayv=true;setTimeout(()=>$('ay').hidden=true,6000)}if(!en)ayv=false}if(e.detail.status==='failed')no('No se pudo abrir la cámara en tamaño real. Revisá el permiso de cámara y volvé a intentar.')});
 </script>
 <script type="module" src="3d/ar/model-viewer.min.js"></script>
 </body></html>
