@@ -13,3 +13,5 @@ El avance se guarda en el navegador de cada dispositivo.
 - Cambios: colores, cortes, encuadres y numeración. La tiroides y el contorno de los pulmones son reconstrucciones aproximadas.
 
 `cuerpo3d.html` usa los mismos modelos, simplificados, y [three.js](https://threejs.org) (licencia MIT).
+
+`ar.html` muestra los modelos en tamaño real con [model-viewer](https://modelviewer.dev) (licencia Apache 2.0).
