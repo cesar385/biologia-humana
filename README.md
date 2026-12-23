@@ -14,8 +14,10 @@ El avance se guarda en el navegador de cada dispositivo.
 
 `cuerpo3d.html` usa los mismos modelos, simplificados, y [three.js](https://threejs.org) (licencia MIT).
 
-La médula espinal y los nervios provienen de [Z-Anatomy](https://www.z-anatomy.com/) (Gauthier Kervyn y Marcin Zielinski, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), derivado de BodyParts3D, tomados de [Anatomed](https://github.com/pitfa19/anatomed-obsidian) (Fabijan Pitlović). Se simplificaron y se deformaron para encajar en este cuerpo. Por eso `3d/cuerpo.bin.gz` y los archivos `3d/ar/nervioso.glb` y `3d/ar/capas/nervioso.glb` se comparten con licencia CC BY-SA 4.0.
+La médula espinal y los nervios provienen de [Z-Anatomy](https://www.z-anatomy.com/) (Gauthier Kervyn y Marcin Zielinski, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), derivado de BodyParts3D, tomados de [Anatomed](https://github.com/pitfa19/anatomed-obsidian) (Fabijan Pitlović). Se simplificaron y se deformaron para encajar en este cuerpo. Por eso `3d/cuerpo.bin.gz`, `3d/examen.bin.gz` y los archivos `3d/ar/nervioso.glb` y `3d/ar/capas/nervioso.glb` se comparten con licencia CC BY-SA 4.0.
 
 `ar.html` muestra los modelos en tamaño real con [model-viewer](https://modelviewer.dev) (licencia Apache 2.0).
 
 Los códigos QR de la página usan [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (licencia MIT).
+
+El nervio frénico (`3d/`) está dibujado para este sitio, con recorrido aproximado. `interior.html` muestra el corazón de BodyParts3D y un alvéolo esquemático propio.

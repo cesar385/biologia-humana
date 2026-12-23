@@ -14,19 +14,19 @@ h1{font-size:27px;line-height:1.05;margin:0 0 6px;font-stretch:88%;font-weight:7
 @media(min-width:861px){#tira:not(.ra){display:none}}@media(max-width:860px){#b{display:none}model-viewer{height:72dvh}}
 </style></head><body>
 <main><model-viewer id="m" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="0.6" environment-image="neutral" exposure="1.1" interaction-prompt="none" min-camera-orbit="auto auto 4%" max-camera-orbit="auto auto 160%" min-field-of-view="6deg"><div id="bar"><button id="mas" aria-label="Acercar">+</button><button id="men" aria-label="Alejar">−</button><button id="modo" aria-pressed="true">Juntar</button></div><div id="tira" role="group" aria-label="Elegir sistema"></div><p id="car" role="status" hidden>Cargando…</p><p id="ay" hidden>Pellizcá con dos dedos para agrandar o achicar. Cerca del 100 % vuelve solo al tamaño real.</p><button slot="ar-button" id="ar">Ver en tamaño real</button></model-viewer></main>
-<aside><p><a href="./#mapas">Volver al plan</a></p><h1>Cuerpo en tamaño real</h1><p id="d" aria-live="polite"></p>
+<aside><p><a href="index.html#mapas">Volver al plan</a></p><h1>Cuerpo en tamaño real</h1><p id="d" aria-live="polite"></p>
 <div class="row" id="b"></div>
 <p id="no" role="status" hidden></p>
 <div id="pc" hidden><h2>Abrilo en el celular</h2><img id="qr" alt="Código QR de lo que elegiste"><p class="nota">Apuntá la cámara a este código y tocá el enlace que aparece. <a href="pdf/codigos-tamano-real.pdf" target="_blank" rel="noopener">Imprimir un código por sistema</a></p></div>
 <h2>Cómo se usa</h2><ol><li>Tocá «Ver en tamaño real» y permití el uso de la cámara.</li><li>Mové despacio el celular apuntando al piso o a la mesa, con buena luz.</li><li>Cuando aparece el modelo, arrastralo para ubicarlo y girarlo. Caminá alrededor para verlo de cada lado.</li><li>Para agrandarlo o achicarlo, pellizcá con dos dedos. También podés acercarte caminando.</li><li>Tocá los sistemas para prenderlos y apagarlos: podés ver uno, varios o todos. Con «Juntar» apagado, cada toque muestra uno solo.</li><li>Si con la cámara abierta no ves los botones, salí, elegí los sistemas y volvé a entrar.</li></ol>
-<p class="nota" style="margin-top:12px">Para el cuerpo entero dejá unos 2 metros libres. El cuerpo mide 1,72 m y siempre se ve entero, con la piel transparente. Arranca siempre en tamaño real; si lo cambiaste, salí y volvé a entrar para recuperarlo. Los modelos no llevan nombres. No se incluyen el nervio frénico ni los vasos linfáticos.</p>
+<p class="nota" style="margin-top:12px">Para el cuerpo entero dejá unos 2 metros libres. El cuerpo mide 1,72 m y siempre se ve entero, con la piel transparente. Arranca siempre en tamaño real; si lo cambiaste, salí y volvé a entrar para recuperarlo. Los modelos no llevan nombres. El nervio frénico está dibujado con un recorrido aproximado. No se incluyen los vasos linfáticos.</p>
 <p class="nota">Cuerpo masculino. Los pulmones y la tiroides son aproximados. Modelos: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, preparados por Human Atlas y Dagno; hígado, vía open-anatomy-3d, CC BY 4.0; simplificados y coloreados. Médula y nervios: <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (G. Kervyn y M. Zielinski), vía Anatomed, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, adaptados a este cuerpo.</p></aside>
 <script src="3d/ar/qrcode.js"></script>
 <script>
 const L={
 circulatorio:['Circulatorio','corazón, arterias y venas',['circulatorio']],
 respiratorio:['Respiratorio','laringe, tráquea, bronquios, pulmones y diafragma',['respiratorio','diafragma']],
-nervioso:['Nervioso','encéfalo, médula espinal y principales nervios',['nervioso']],
+nervioso:['Nervioso','encéfalo, médula espinal y principales nervios, con el frénico',['nervioso']],
 endocrino:['Endocrino','hipófisis, pineal, tiroides, timo, suprarrenales, páncreas y testículos',['glandulas','timo','pancreas','testiculos']],
 linfatico:['Linfático','timo y bazo; el modelo no incluye los nódulos ni los vasos linfáticos',['timo','bazo']],
 digestivo:['Digestivo','lengua, glándulas salivales, faringe, esófago, estómago, hígado, vesícula, páncreas e intestinos',['digestivo','pancreas']],
@@ -42,7 +42,7 @@ $('b').innerHTML=$('tira').innerHTML=Object.keys(JUEGOS).map(k=>`<button data-j=
 const igual=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
 // qué capas van juntas, sin repetir órganos ni tapar lo de adentro
 function capas(){if(igual(sel,['tegumentario']))return['piel-opaca'];const c=new Set(sel.flatMap(k=>L[k][2]));c.delete('piel-opaca');if(sel.length>1)c.delete('musculos-der');if(sel.includes('nervioso'))c.delete('calota');return[...c,'piel']}
-function baja(n){return bufs[n]??=fetch(`3d/ar/capas/${n}.glb?v=1`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete bufs[n];throw e})}
+function baja(n){return bufs[n]??=fetch(`3d/ar/capas/${n}.glb?v=2`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete bufs[n];throw e})}
 // une varios GLB en uno solo
 function une(bs){const o={asset:{version:'2.0'},scene:0,scenes:[{nodes:[]}],nodes:[],meshes:[],materials:[],accessors:[],bufferViews:[],buffers:[]},bin=[];let off=0;
  for(const b of bs){const d=new DataView(b),n=d.getUint32(12,true),g=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,n))),x=new Uint8Array(b,28+n,d.getUint32(20+n,true)),N=o.nodes.length,M=o.meshes.length,T=o.materials.length,A=o.accessors.length,V=o.bufferViews.length;
@@ -63,7 +63,7 @@ async function ver(n){sel=Object.keys(L).filter(k=>n.includes(k));if(sel.length>
  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',sel.includes(b.dataset.k)));document.querySelectorAll('[data-j]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===id));$('modo').setAttribute('aria-pressed',juntar);
  $('d').textContent=texto();m.alt='Cuerpo entero con piel. '+texto();history.replaceState(null,'','?m='+(id||'piel'));
  {const q=qrcode(0,'M');q.addData('https://cesar385.github.io/biologia-humana/ar.html?m='+(id||'piel'));q.make();$('qr').src=q.createDataURL(6,12)}
- if(simple&&(sel.length===1||id==='tema')){m.setAttribute('ar-modes','scene-viewer');m.src=`3d/ar/${id}.glb?v=3`;return}
+ if(simple&&(sel.length===1||id==='tema')){m.setAttribute('ar-modes','scene-viewer');m.src=`3d/ar/${id}.glb?v=4`;return}
  if(simple)m.setAttribute('ar-modes','webxr');
  $('car').hidden=false;try{const bs=await Promise.all(capas().map(baja));if(t!==turno)return;const v=url;url=URL.createObjectURL(une(bs));m.src=url;if(v)setTimeout(()=>URL.revokeObjectURL(v),30000)}catch(e){if(t===turno){$('car').hidden=true;no('No se pudo cargar el modelo. Revisá la conexión y volvé a tocar el sistema.')}}}
 $('b').onclick=$('tira').onclick=e=>{const{k,j}=e.target.dataset;if(j)ver(j==='todos'&&igual(sel,TODOS)?[]:JUEGOS[j][1]);else if(k)ver(k==='tegumentario'?(sel.includes(k)?[]:[k]):sel.includes(k)?sel.filter(x=>x!==k):juntar?[...sel,k]:[k])};
