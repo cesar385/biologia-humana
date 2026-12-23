@@ -21,3 +21,5 @@ La médula espinal y los nervios provienen de [Z-Anatomy](https://www.z-anatomy.
 Los códigos QR de la página usan [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (licencia MIT).
 
 El nervio frénico (`3d/`) está dibujado para este sitio, con recorrido aproximado. `interior.html` muestra el corazón de BodyParts3D y un alvéolo esquemático propio.
+
+`holograma.html` detecta las manos con [MediaPipe Hands](https://github.com/google-ai-edge/mediapipe) (licencia Apache 2.0, archivos en `3d/manos/`).

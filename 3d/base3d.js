@@ -6,6 +6,14 @@ async function datos3d(n,v,avance){let j,b;
  const h=new Uint8Array(b,0,2);if(h[0]===31&&h[1]===139)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return{j,b}}
 function malla3d(j,b,k){const c=j.capas[k],q=new Uint16Array(b,c.v,c.nv*3),p=new Float32Array(c.nv*3);for(let i=0;i<p.length;i++)p[i]=q[i]/65535*j.e+j.lo[i%3];const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(b,c.f,c.nf),1));g.computeVertexNormals();if(c.t!=null)g.userData.t=new Uint8Array(b,c.t,c.nv);return g}
 
+// Modo holograma: los bordes brillan y lo transparente se ve como luz
+const HOLO=/[?&]proy/.test(location.search);
+const BRILLO=`{float fr=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),1.8);outgoingLight=outgoingLight*.62+diffuseColor.rgb*fr*1.5+vec3(.08,.42,.6)*fr*.45;if(diffuseColor.a<.99)diffuseColor.a=min(1.,diffuseColor.a*(.35+2.4*fr));}`;
+function brilla(m){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',BRILLO+'\n#include <opaque_fragment>')};return m}
+function pista(sc,y,r){for(const[a,b,o]of[[.985,1,.8],[.8,.806,.4],[1.12,1.124,.3]]){const m=new THREE.Mesh(new THREE.RingGeometry(r*a,r*b,96),new THREE.MeshBasicMaterial({color:'#57d8ff',transparent:true,opacity:o,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=y;sc.add(m)}const n=60,p=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,k=i%5?1.03:1.08;p.push(Math.cos(a)*r*1.01,y,Math.sin(a)*r*1.01,Math.cos(a)*r*k,y,Math.sin(a)*r*k)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));sc.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:'#57d8ff',transparent:true,opacity:.6})))}
+// Mover la cámara desde afuera (manos, voz o teclado)
+function mueve3d(cam,ctl,dx,dy,f){const o=cam.position.clone().sub(ctl.target),e=new THREE.Spherical().setFromVector3(o);e.theta-=dx;e.phi=Math.max(.15,Math.min(Math.PI-.15,e.phi-dy));e.radius=Math.max(ctl.minDistance,Math.min(ctl.maxDistance,e.radius/f));cam.position.copy(ctl.target).add(o.setFromSpherical(e));ctl.update()}
+
 // Modo examen: muestra una estructura sin nombre, la persona contesta en voz alta y se califica sola.
 function Examen3d({id,caja,items,mostrar,revelar,fin,total=10}){
  const CL='examen-3d',lee=()=>{try{return JSON.parse(localStorage.getItem(CL))||{}}catch{return{}}},guarda=o=>{try{localStorage.setItem(CL,JSON.stringify(o))}catch{}};

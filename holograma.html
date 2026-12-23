@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modo holograma</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%;margin:0;overflow:hidden}body{background:#02060a;color:#e4f8ff;font:18px/1.45 Archivo,"Segoe UI",sans-serif;color-scheme:dark}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .45s;pointer-events:auto}iframe.off{opacity:0;pointer-events:none}
+#tit{position:absolute;left:36px;top:28px;max-width:min(560px,31vw);pointer-events:none;text-shadow:0 0 18px #02060a}#tit b{display:block;font-size:clamp(28px,3.6vw,54px);line-height:1.04;font-stretch:86%;font-weight:700}#tit span{display:block;font-size:clamp(18px,1.7vw,26px);margin-top:8px;color:#b4e6f7}
+#bar{position:absolute;left:30px;bottom:96px;width:190px;display:grid;gap:8px;transition:opacity .3s}#bar button,.hb{font:inherit;font-size:19px;line-height:1.15;min-height:52px;padding:6px 18px;border-radius:12px;border:1.5px solid #57d8ff99;background:#06202dcc;color:#e4f8ff;cursor:pointer}#bar button.en,.hb.en,#bar button:hover{background:#57d8ff;color:#02060a;border-color:#57d8ff}.limpio #bar,.limpio #cam,.limpio #voz{opacity:0;pointer-events:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#ab{position:absolute;right:30px;top:36%;height:min(420px,50vh);transform:translateY(-50%);width:92px;text-align:center}#ab div{position:relative;height:100%;width:22px;margin:0 auto;border:1.5px solid #57d8ff99;border-radius:12px;background:#06202dcc;pointer-events:none}#ab i{position:absolute;left:0;right:0;bottom:0;background:#57d8ff;border-radius:10px}#ab span{display:block;font-size:16px;margin-top:8px}
+#cam{position:absolute;right:24px;bottom:22px;width:210px;transition:opacity .3s}#cam canvas{width:100%;display:block;border-radius:10px;border:1.5px solid #57d8ff66;background:#06141c}#cam p{margin:5px 0 0;font-size:15px;color:#b4e6f7;text-align:center}
+#voz{position:absolute;left:30px;bottom:22px;width:220px;font-size:16px;color:#b4e6f7;transition:opacity .3s}#voz b{display:block;color:#e4f8ff}
+.cur{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px;border-radius:50%;border:3px solid #57d8ff;pointer-events:none;z-index:9;box-shadow:0 0 16px #57d8ff88}.cur.p{background:#57d8ffaa;border-color:#fff}
+#ini{position:absolute;inset:0;z-index:20;background:#02060a;overflow:auto;display:grid;place-items:center;padding:24px}#ini>div{max-width:860px}#ini h1{font-size:clamp(34px,5vw,60px);line-height:1;margin:0 0 12px;font-stretch:84%}#ini h2{font-size:21px;margin:20px 0 6px}#ini p{margin:0 0 10px;max-width:68ch}#ini table{border-collapse:collapse;font-size:17px}#ini td{padding:6px 18px 6px 0;vertical-align:top}#ini td:first-child{color:#8fe4ff;font-weight:650}#ini .row{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}#ini a{color:#8fe4ff}.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}.nota{font-size:15px;color:#b4d3de}
+@media(max-width:860px){.dos{grid-template-columns:1fr}#bar{left:12px;right:12px;width:auto;bottom:12px;grid-template-columns:repeat(3,1fr);gap:6px}#tit{max-width:60vw}#ab{right:4px}#bar button{font-size:15px;min-height:46px;padding:8px 12px}#cam{width:110px;top:12px;right:12px;bottom:auto}#voz{bottom:auto;top:130px;left:20px}#tit{left:20px;top:16px}#ini{place-items:start}}
+</style></head><body>
+<iframe id="fc" src="cuerpo3d.html?proy=1" title="Cuerpo en 3D"></iframe><iframe id="fi" class="off" src="interior.html?proy=1" title="Corazón y alvéolo en 3D"></iframe>
+<div id="tit" aria-live="polite"><b></b><span></span></div>
+<div id="ab" data-rango hidden><div><i></i></div><span>Abrir</span></div>
+<div id="bar"><button data-c="cuerpo">Cuerpo</button><button data-c="corazon">Corazón</button><button data-c="alveolo">Alvéolo</button><button data-c="anterior">Anterior</button><button data-c="siguiente">Siguiente</button><button data-c="nombres">Nombres</button></div>
+<div id="cam" hidden><canvas width="320" height="240"></canvas><p id="ce"></p></div>
+<div id="voz" role="status" hidden><b id="ve"></b><span id="vt"></span></div>
+<div id="ini"><div><h1>Modo holograma</h1><p>Manejá el modelo con las manos frente a la cámara, con la voz o con el teclado. Proyectalo en una sala oscura: el fondo negro desaparece y el cuerpo parece flotar.</p>
+<div class="row"><button class="hb en" id="todo">Encender manos y voz</button><button class="hb" id="solom">Solo manos</button><button class="hb" id="solov">Solo voz</button><button class="hb" id="nada">Solo teclado y mouse</button></div>
+<div class="dos"><div><h2>Con las manos</h2><table><tr><td>Girar</td><td>Juntá pulgar e índice y mové la mano</td></tr><tr><td>Acercar o alejar</td><td>Hacé la pinza con las dos manos y separalas o juntalas</td></tr><tr><td>Tocar un botón</td><td>Llevá el círculo al botón y hacé la pinza</td></tr><tr><td>Abrir el corazón</td><td>Hacé la pinza sobre la barra «Abrir» y subí o bajá la mano</td></tr></table></div>
+<div><h2>Con la voz</h2><p>Empezá siempre con «Jarvis»:</p><table><tr><td>Mostrar</td><td>«Jarvis, mostrame el corazón», «los riñones», «el sistema nervioso», «la válvula mitral»</td></tr><tr><td>Mover</td><td>«acercá», «alejá», «girá», «pará», «de espalda»</td></tr><tr><td>Contar</td><td>«siguiente», «anterior», «recorrido de la sangre», «hemorragia»</td></tr><tr><td>Practicar</td><td>«ocultá los nombres», «explicame el hígado»</td></tr></table></div></div>
+<h2>Con el teclado o un puntero</h2><p>Flechas izquierda y derecha: anterior y siguiente. <b>1</b> cuerpo, <b>2</b> corazón, <b>3</b> alvéolo. <b>N</b> nombres, <b>L</b> limpiar la pantalla, <b>G</b> pausar las manos, <b>V</b> pausar la voz, <b>F</b> pantalla completa, <b>H</b> esta ayuda.</p>
+<p class="nota">El video de la cámara se analiza en tu computadora y no se envía ni se guarda. Para entender la voz, Chrome manda el audio a los servidores de Google, así que la voz necesita internet; las manos, no. Detección de manos: MediaPipe Hands (Google, licencia Apache 2.0). Los créditos de los modelos están en cada página 3D.</p><p><a href="index.html#modelos">Volver al plan</a></p></div></div>
+<script src="3d/manos/hands.js"></script><script src="3d/preguntas.js"></script><script src="3d/voz.js"></script>
+<script>
+const $=i=>document.getElementById(i),fc=$('fc'),fi=$('fi');let act='c',nombres=true,manosOn=false,vozOn=false,rec=null,hablar=true;
+const A=(q=act)=>(q==='c'?fc:fi).contentWindow.API,listo=q=>(q==='c'?fc:fi).contentWindow.listo;
+async function espera(q){for(let i=0;i<300&&!listo(q);i++)await new Promise(r=>setTimeout(r,100));if(!listo(q))throw Error('modelo')}
+async function pone(q){await espera(q);if(act!==q){act=q;fc.classList.toggle('off',q!=='c');fi.classList.toggle('off',q!=='i')}A('c')?.duerme(q!=='c');A('i')?.duerme(q!=='i')}
+// ejecuta una orden y devuelve lo que conviene decir
+async function hace(o){const[c,v]=o;switch(c){
+ case'cuerpo':await pone('c');A().cuerpo();return'Cuerpo entero';
+ case'corazon':await pone('i');A().ver('c');A().inicio();return'Corazón';
+ case'alveolo':await pone('i');A().ver('a');A().inicio();return'Alvéolo';
+ case'sistema':await pone('c');A().sistema(v);return v==='Solo mi tema'?'Circulatorio y respiratorio':'Sistema '+v.toLowerCase();
+ case'organo':await pone('c');return(await A().organo(v)).n;
+ case'parte':await pone('i');return A().parte(v)[1];
+ case'explica':{if(v[0]==='organo'){await pone('c');const x=await A().organo(v[1]);return x.n+'. '+x.f+' '+x.r[0].toUpperCase()+x.r.slice(1)}await pone('i');const x=A().parte(v[1]);return x[1]+'. '+x[2]+' '+x[3]}
+ case'siguiente':A().paso(1);return'';case'anterior':A().paso(-1);return'';
+ case'recorrido':if(act==='c')A().vuelta();else A().paso(1);return'Recorrido';
+ case'hemorragia':await pone('c');A().hemorragia();return'Caso de hemorragia';
+ case'abre':await pone('i');A().ver('c');desliza(v);return v?'Abriendo':'Cerrando';
+ case'zoom':anima(0,0,v);return'';case'gira':A().gira(v);return'';case'vista':A().vista(v);return'';
+ case'nombres':nombres=v??!nombres;for(const q of['c','i'])A(q)?.nombres(nombres);document.querySelector('[data-c=nombres]').textContent=nombres?'Ocultar nombres':'Mostrar nombres';return nombres?'Nombres visibles':'Nombres ocultos';
+ case'piel':if(act==='c')A().piel(v);return'';
+ case'limpia':document.body.classList.toggle('limpio',v);return'';
+ case'manos':pausaManos(!v);return v?'Manos activas':'Manos en pausa';
+ case'callate':hablar=false;speechSynthesis?.cancel();return'';case'habla':hablar=true;return'Acá estoy';
+ case'ayuda':$('ini').hidden=false;return''}}
+function desliza(a){const b=A('i').abierto(),t=performance.now();(function p(n){const k=Math.min(1,Math.max(0,(n-t)/900));A('i').abre(b+(a-b)*k);if(k<1)requestAnimationFrame(p)})(t)}
+function anima(x,y,f){let i=0;const g=Math.pow(f,1/18);(function p(){A().mueve(x/18,y/18,g);if(++i<18)requestAnimationFrame(p)})()}
+setInterval(()=>{const a=listo(act)&&A(),t=nombres&&a?a.titulo():'',s=nombres&&a?a.sub():'',[b,p]=$('tit').children;if(b.textContent!==t)b.textContent=t;if(p.textContent!==s)p.textContent=s;$('ab').hidden=!(act==='i'&&a&&a.tab()==='c');if(!$('ab').hidden)$('ab').querySelector('i').style.height=a.abierto()+'%'},200);
+const orden=o=>hace(o).catch(()=>di('Todavía se está cargando.'));
+$('bar').onclick=e=>{const c=e.target.dataset.c;if(c)orden([c])};
+{let b=false;const y=e=>{const r=$('ab').firstElementChild.getBoundingClientRect();A('i').abre(Math.max(0,Math.min(100,(r.bottom-e.clientY)/r.height*100)))};$('ab').onpointerdown=e=>{b=true;$('ab').setPointerCapture(e.pointerId);y(e)};$('ab').onpointermove=e=>b&&y(e);$('ab').onpointerup=()=>b=false}
+// ---------- voz
+let bor;function di(t){if(!t)return;$('vt').textContent=t;clearTimeout(bor);bor=setTimeout(()=>{if(vozOn)$('vt').textContent='Decí «Jarvis…»'},7000);if(!hablar||!vozOn||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices();u.lang='es-AR';const w=v.find(x=>x.lang==='es-AR')||v.find(x=>/^es-(419|MX|US)/.test(x.lang))||v.find(x=>/^es/.test(x.lang));if(w)u.voice=w;u.rate=1.05;speechSynthesis.speak(u)}
+function voz(){const S=window.SpeechRecognition||window.webkitSpeechRecognition;$('voz').hidden=false;if(!S){$('ve').textContent='Voz no disponible';$('vt').textContent='Usá Chrome o Edge.';return}
+ rec=new S();rec.lang='es-AR';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=3;vozOn=true;let malo='',fallas=0;
+ rec.onstart=()=>{$('ve').textContent='Escuchando';if(!malo)$('vt').textContent='Decí «Jarvis…»'};
+ rec.onresult=async e=>{fallas=0;malo='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(!r.isFinal){if(LLAMA.test(limpiaTxt(r[0].transcript)))$('vt').textContent=r[0].transcript;continue}if(window.speechSynthesis?.speaking)continue;let o=null,ll=false;for(const a of r){const x=entiende(a.transcript);if(x){ll=true;if(x!==true){o=x;break}}}if(o)hace(o).then(di,()=>di('Todavía se está cargando.'));else if(ll)di('No te entendí')}};
+ rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;fallas++;malo=e.error;$('ve').textContent='Voz con problemas';$('vt').textContent={'not-allowed':'Falta permitir el micrófono.','service-not-allowed':'Este navegador no permite la voz.',network:'La voz necesita internet.','audio-capture':'No se encontró un micrófono.'}[e.error]||'No se pudo escuchar.';if(/allowed|capture/.test(e.error))vozOn=false};
+ rec.onend=()=>{if(vozOn)setTimeout(()=>{try{vozOn&&rec.start()}catch{}},Math.min(8000,250*2**fallas))};rec.start()}
+function pausaVoz(){if(!rec)return voz();vozOn=!vozOn;if(vozOn){try{rec.start()}catch{}}else{rec.stop();$('ve').textContent='Voz en pausa';$('vt').textContent='Apretá V para volver'}}
+// ---------- manos
+let hands=null,video=null,pausa=false,M={},ult=0;const cx=$('cam').querySelector('canvas').getContext('2d');
+function pausaManos(v){pausa=v;soltar();$('ce').textContent=v?'Manos en pausa':'Mostrá una mano'}
+function soltar(){for(const k in M){M[k].e.remove();delete M[k]}dos=null}
+let dos=null;
+// una mano: 21 puntos normalizados → posición y pinza, con suavizado
+function lee(p,k,W,H,ar){const d=(a,b)=>Math.hypot((p[a].x-p[b].x)*ar,p[a].y-p[b].y,((p[a].z||0)-(p[b].z||0))*ar*.5),t=Math.max(d(0,9),d(5,17)*1.4),q=d(4,8)/t;
+ let m=M[k];const u=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a))),x=u(1-(p[4].x+p[8].x)/2,.12,.88)*W,y=u((p[4].y+p[8].y)/2,.12,.8)*H;
+ if(!m){const e=document.createElement('div');e.className='cur';document.body.append(e);m=M[k]={x,y,p:false,e,n:0,arr:null}}
+ const v=Math.hypot(x-m.x,y-m.y),s=Math.min(.75,.22+v/260);m.px=m.x;m.py=m.y;m.x+=(x-m.x)*s;m.y+=(y-m.y)*s;const an=m.p;m.p=m.p?q<.42:q<.26;m.ini=m.p&&!an;m.fin=!m.p&&an;m.vis=performance.now();m.e.style.transform=`translate(${m.x}px,${m.y}px)`;m.e.classList.toggle('p',m.p);return m}
+function gestos(lm,lados,ar){const W=innerWidth,H=innerHeight,vis=[];lm.forEach((p,i)=>{let k=lados[i]||i;if(vis.includes(k))k+='b';vis.push(k);lee(p,k,W,H,ar)});
+ for(const k in M)if(!vis.includes(k)&&performance.now()-M[k].vis>220){M[k].e.remove();delete M[k];dos=null}
+ const l=Object.values(M),pz=l.filter(m=>m.p);document.querySelectorAll('.en').forEach(e=>e.closest('#ini')||e.classList.remove('en'));
+ for(const m of l){const e=document.elementFromPoint(m.x,m.y),b=e?.closest?.('button,[data-rango]');if(b&&!m.p&&b.matches('button')&&!b.closest('#ini'))b.classList.add('en');
+  if(m.ini){m.arr=b?.dataset.rango!=null?'rango':b?'boton':'giro';if(m.arr==='boton'){b.classList.add('en');b.click()}}if(!m.p)m.arr=null;
+  if(m.arr==='rango'){const r=$('ab').firstElementChild.getBoundingClientRect();A('i').abre(Math.max(0,Math.min(100,(r.bottom-m.y)/r.height*100)))}}
+ if(!listo(act))return;const g=pz.filter(m=>m.arr==='giro');if(g.length===2){const d=Math.hypot(g[0].x-g[1].x,g[0].y-g[1].y);if(dos&&d>40)A().mueve(0,0,Math.max(.9,Math.min(1.1,d/dos)));dos=Math.max(40,d)}else{dos=null;if(g.length===1&&!g[0].ini)A().mueve((g[0].x-g[0].px)/W*4.2,(g[0].y-g[0].py)/H*2.2)}}
+function dibuja(r){const w=cx.canvas.width,h=cx.canvas.height;cx.save();cx.translate(w,0);cx.scale(-1,1);cx.globalAlpha=.55;cx.drawImage(r.image,0,0,w,h);cx.globalAlpha=1;cx.strokeStyle='#57d8ff';cx.fillStyle='#fff';cx.lineWidth=2;for(const p of r.multiHandLandmarks||[]){for(const c of[[0,1,2,3,4],[0,5,6,7,8],[5,9,10,11,12],[9,13,14,15,16],[13,17,18,19,20],[0,17]]){cx.beginPath();c.forEach((i,j)=>cx[j?'lineTo':'moveTo'](p[i].x*w,p[i].y*h));cx.stroke()}for(const i of[4,8]){cx.beginPath();cx.arc(p[i].x*w,p[i].y*h,4,0,7);cx.fill()}}cx.restore()}
+async function manos(){$('cam').hidden=false;$('ce').textContent='Encendiendo la cámara…';let st;try{if(!navigator.mediaDevices)throw{name:'x'};st=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'}})}catch(e){$('ce').textContent=e.name==='NotAllowedError'?'Falta permitir la cámara.':'No se encontró una cámara.';return}
+ video=document.createElement('video');video.srcObject=st;video.muted=true;video.playsInline=true;await video.play();cx.canvas.height=Math.round(320*video.videoHeight/video.videoWidth);$('ce').textContent='Preparando la detección…';
+ try{hands=new Hands({locateFile:f=>'3d/manos/'+f});hands.setOptions({maxNumHands:2,modelComplexity:1,minDetectionConfidence:.65,minTrackingConfidence:.6});
+ hands.onResults(r=>{const n=(r.multiHandLandmarks||[]).length;window.nmanos=n;dibuja(r);if(pausa)return;$('ce').textContent=n?(Object.values(M).some(m=>m.p)?'Pinza':n===1?'Una mano':'Dos manos'):'Mostrá una mano';gestos(r.multiHandLandmarks||[],(r.multiHandedness||[]).map(x=>x.label),video.videoWidth/video.videoHeight)});
+ await hands.initialize();manosOn=true;let oc=false;(function bucle(){requestAnimationFrame(bucle);if(oc||video.readyState<2||video.currentTime===ult||document.hidden)return;ult=video.currentTime;oc=true;hands.send({image:video}).catch(e=>{console.warn(e);$('ce').textContent='La detección se interrumpió. Recargá la página.'}).finally(()=>oc=false)})()}catch(e){console.error(e);$('ce').textContent='Este equipo no pudo iniciar la detección de manos.'}}
+// ---------- inicio y teclado
+const cierra=()=>{$('ini').hidden=true;document.documentElement.requestFullscreen?.().catch(()=>{})};
+$('todo').onclick=()=>{cierra();if(!hands)manos();if(!rec)voz()};$('solom').onclick=()=>{cierra();if(!hands)manos()};$('solov').onclick=()=>{cierra();if(!rec)voz()};$('nada').onclick=cierra;
+const TE={ArrowRight:['siguiente'],PageDown:['siguiente'],ArrowLeft:['anterior'],PageUp:['anterior'],1:['cuerpo'],2:['corazon'],3:['alveolo'],n:['nombres'],h:['ayuda'],'+':['zoom',1.25],'-':['zoom',.8]};
+function tecla(e){if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(!$('ini').hidden){if(k==='Escape'||k==='h')$('ini').hidden=true;return}if(TE[k]){e.preventDefault();orden(TE[k])}else if(k==='l')document.body.classList.toggle('limpio');else if(k==='g')hands?pausaManos(!pausa):manos();else if(k==='v')pausaVoz();else if(k==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+addEventListener('keydown',tecla);for(const f of[fc,fi]){const l=()=>{try{f.contentWindow.addEventListener('keydown',tecla)}catch{}};f.addEventListener('load',l)}
+espera('c').then(()=>{A('c').cuerpo();return espera('i')}).then(()=>{A('i').duerme(act!=='i');orden(['nombres',true])}).catch(()=>{$('tit').firstElementChild.textContent='No se pudo cargar el modelo. Revisá la conexión.'});
+</script></body></html>
