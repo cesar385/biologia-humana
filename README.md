@@ -11,3 +11,5 @@ El avance se guarda en el navegador de cada dispositivo.
 - BodyParts3D, © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), preparado por [Human Atlas](https://github.com/vinaysingh-05/human-atlas) y [Dagno](https://github.com/dagno-labs).
 - Hígado y aparato reproductor femenino: [open-anatomy-3d](https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0, con órganos del Human Reference Atlas (HuBMAP), CC BY 4.0.
 - Cambios: colores, cortes, encuadres y numeración. La tiroides y el contorno de los pulmones son reconstrucciones aproximadas.
+
+`cuerpo3d.html` usa los mismos modelos, simplificados, y [three.js](https://threejs.org) (licencia MIT).
