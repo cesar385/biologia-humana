@@ -41,7 +41,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 <div class="cal" id="cal"></div>
 <div class="key" id="key"></div>
 </header>
-<nav aria-label="Secciones"><a href="#dia">El día</a><a href="#capitulo">Capítulos</a><a href="#expo">Exposición</a><a href="#laminas">Láminas</a><a href="#oral">Practicar</a><a href="#avance">Avance</a><a href="#ajustes">Ajustar</a><a href="#guion">Cómo responder</a></nav>
+<nav aria-label="Secciones"><a href="#dia">El día</a><a href="#capitulo">Capítulos</a><a href="#expo">Exposición</a><a href="#laminas">Láminas</a><a href="#mapas">Mapas</a><a href="#oral">Practicar</a><a href="#avance">Avance</a><a href="#ajustes">Ajustar</a><a href="#guion">Cómo responder</a></nav>
 
 <style>.day{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px}.day ul{padding-left:20px;margin:8px 0}.ses{background:var(--c,var(--pan));color:var(--dk);border-radius:10px;padding:18px;margin-top:14px}.ses button{background:#fff;color:#22121a;border-color:#22121a}.ses p{margin:4px 0 14px}.rp{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:4px 0}.rp label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.rp input{width:20px;height:20px;accent-color:#a81634;flex:none}textarea{font:16px/1.5 Archivo,'Segoe UI',sans-serif;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;width:100%;min-height:96px;padding:10px 12px;resize:vertical;display:block}.steps{display:grid;gap:8px;margin-top:14px}.steps div{display:grid;grid-template-columns:76px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:8px}.steps b{font-stretch:85%}@media(max-width:760px){.day{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="band" id="dia"><div class="day"><div><h2 id="dt"></h2><div id="dd" aria-live="polite"></div></div>
@@ -68,6 +68,8 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 <section class="band pan" id="laminas"><h2>Láminas mudas</h2><p class="lead">Sin nombres y en proporción real. Abrila, explicá señalando y recién después mostrá la clave.</p>
 <div class="row" style="margin-bottom:16px"><label for="lf">Sistema</label><select id="lf"></select><a class="bt" href="pdf/laminas-mudas.pdf" target="_blank" rel="noopener">Imprimir mudas</a><a class="bt" href="pdf/laminas-clave.pdf" target="_blank" rel="noopener">Imprimir clave</a></div><div class="lg" id="lg"></div>
 <p class="pg" style="margin-top:18px">Imprimí al 100% para que la escala sea exacta. Los esquemas microscópicos no están a escala. Modelos: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" style="color:inherit">CC BY 4.0</a>, preparados por Human Atlas y Dagno; aparato femenino, Human Reference Atlas (HuBMAP), vía open-anatomy-3d, CC BY 4.0. Colores, cortes y encuadres modificados; tiroides y contorno de los pulmones, aproximados.</p></section>
+<style>.mp{background:#fff;color:#22121a;border-radius:10px;padding:12px;border:1px solid var(--line)}.mp svg{display:block;width:100%;min-width:900px;height:auto}.mp a{cursor:pointer}.mp a:hover rect{stroke:#22121a}</style>
+<section class="band" id="mapas"><h2>Mapas mentales</h2><p class="lead">El libro completo, y tu tema conectado con los demás sistemas. Tocá un capítulo para abrirlo.</p><div class="row" id="mb" style="margin-bottom:16px"><button data-mapa="tema" aria-pressed="true">Mi tema y los demás</button><button data-mapa="blanco" aria-pressed="false">Para completar</button><button data-mapa="libro" aria-pressed="false">Todo el libro</button><a class="bt" href="pdf/mapas-mentales.pdf" target="_blank" rel="noopener">Imprimir los tres</a></div><div class="scroll mp" id="mapa" tabindex="0"></div></section>
 <dialog id="vis" aria-label="Lámina"><div class="bx mudo" id="vb"><div class="br"><h3 id="vt"></h3><button id="vp">Anterior</button><button id="vs">Siguiente</button><button id="vk" aria-pressed="false">Mostrar clave</button><button id="vx">Cerrar</button></div><div class="vi" id="vi"></div><div class="nm" id="vn" aria-live="polite"></div></div></dialog>
 
 <style>.oral{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:28px;align-items:start}#qq{font-size:clamp(24px,3.4vw,34px);line-height:1.15;font-weight:700;font-stretch:88%;margin:12px 0 18px;max-width:26ch}#qa{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}.clk{text-align:center}.clk svg{width:170px;color:var(--acc)}.clk text{font-size:27px;font-weight:700;fill:var(--ink)}@media(max-width:640px){.oral{grid-template-columns:minmax(0,1fr)}.clk{order:-1;text-align:left}.clk svg{width:120px}}</style>
@@ -99,7 +101,7 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 <h3 style="margin:26px 0 8px">Con qué libro estudiar</h3><p>Las páginas corresponden a «Principios de Anatomía y Fisiología» de Tortora y Derrickson, 11.ª edición. Si en tu copia faltan páginas, completalas en la biblioteca: revisá 198, 199, 247, 335, 442, 469, 601, 669, 993 y las láminas del capítulo 11.</p><p style="margin-top:10px">El programa cita otro libro de los mismos autores, «Introducción al Cuerpo Humano», 13.ª edición, además de «Biología» de Curtis y Barnes. Las páginas de este plan no coinciden con ellos.</p>
 <p class="pg" style="margin-top:20px">Las guías de respuesta son resúmenes para orientarte; ante cualquier diferencia vale lo que digan el libro y tu cátedra.</p></section>
 
-<script src="laminas.js"></script><script src="exposicion.js"></script>
+<script src="laminas.js"></script><script src="exposicion.js"></script><script src="mapas.js"></script>
 <script>
 // Contenido del plan. u: unidad, p: página impresa inicial, f: página final, pdf: página del archivo PDF.
 // s: sesiones [tema, páginas] · c: cadena para explicar [paso, detalle] · q: preguntas [pregunta, guía, página]
@@ -446,6 +448,9 @@ const mov=d=>{vi=(vi+d+lista.length)%lista.length;clave=false;ver()};$('vp').onc
 $('vis').addEventListener('keydown',e=>{if(e.key==='ArrowRight')mov(1);if(e.key==='ArrowLeft')mov(-1)});addEventListener('resize',()=>{if($('vis').open)ver()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lam]'),p=e.target.closest('[data-pt]');if(b)abre(b.dataset.lam);if(p){for(const x of $('vi').querySelectorAll('.pt'))x.classList.toggle('on',x===p);$('vn').textContent=(+p.dataset.pt+1)+'. '+lista[vi].m[p.dataset.pt][4]}});
 $('rql').innerHTML=REPREG.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+const mapa=k=>{$('mapa').innerHTML=MAPAS[k];for(const b of $('mb').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.mapa===k)};mapa('tema');
+$('mb').addEventListener('click',e=>{const k=e.target.dataset.mapa;if(k)mapa(k)});
+$('mapa').addEventListener('click',e=>{const a=e.target.closest('[data-mc]');if(!a)return;e.preventDefault();cap=+a.dataset.mc;pintaCap();$('cap').scrollIntoView()});
 pintaLam();
 cap=P[sel]?.ses[0]?.c.n||1;todo();cap=P[sel]?.ses[0]?.c.n||1;pintaCap();pintaAj();nueva();llena($('expo'));
 local();
