@@ -7,46 +7,75 @@ model-viewer{width:100%;height:100dvh;background:#1b0d12;--poster-color:#1b0d12;
 h1{font-size:27px;line-height:1.05;margin:0 0 6px;font-stretch:88%;font-weight:750}h2{font-size:19px;margin:22px 0 8px}p{margin:0 0 10px}a{color:#ffb3b8}ol{margin:0;padding-left:22px}li{margin-bottom:6px}.nota{color:#d9bdbf;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:7px}.row button{font:inherit;font-size:15px;min-height:44px;padding:7px 12px;border-radius:8px;border:1.5px solid #6a4650;background:transparent;color:inherit;cursor:pointer}.row button[aria-pressed=true]{background:#fff;color:#1b0d12;border-color:#fff;font-weight:700}:focus-visible{outline:3px solid #7db4ff;outline-offset:2px}
 #ar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;font:inherit;font-size:17px;font-weight:700;min-height:52px;padding:10px 20px;border:0;border-radius:10px;background:#fff;color:#1b0d12;cursor:pointer}
-#bar{position:absolute;left:12px;top:12px;display:flex;gap:7px}#bar button{font:inherit;font-weight:700;min-width:48px;min-height:48px;padding:6px 14px;border-radius:10px;border:1.5px solid #6a4650;background:#1b0d12d9;color:#fff;cursor:pointer}#mas,#men{font-size:24px!important;line-height:1}#bar button[aria-pressed=true]{background:#fff;color:#1b0d12}#ay{position:absolute;left:12px;right:70px;top:70px;margin:0;padding:8px 12px;border-radius:8px;background:#1b0d12d9;font-size:15px}
+#bar{position:absolute;left:12px;top:12px;display:flex;gap:7px}#bar button{font:inherit;font-weight:700;min-width:48px;min-height:48px;padding:6px 14px;border-radius:10px;border:1.5px solid #6a4650;background:#1b0d12d9;color:#fff;cursor:pointer}#mas,#men{font-size:24px!important;line-height:1}#bar button[aria-pressed=true]{background:#fff;color:#1b0d12}#car{position:absolute;right:12px;top:70px;margin:0;padding:6px 12px;border-radius:8px;background:#fff;color:#1b0d12;font-weight:650}#ay{position:absolute;left:12px;right:70px;top:70px;margin:0;padding:8px 12px;border-radius:8px;background:#1b0d12d9;font-size:15px}
 #qr{background:#fff;padding:10px;border-radius:8px;width:190px;display:block;margin:0 0 10px}#no{margin:12px 0;padding:12px;border-radius:8px;background:#4b2c34}[hidden]{display:none!important}
 @media(max-width:860px){body{grid-template-columns:minmax(0,1fr)}model-viewer{height:58dvh}aside{height:auto;overflow:visible;padding:16px}}
 #tira{position:absolute;left:0;right:0;bottom:80px;display:flex;gap:7px;overflow-x:auto;padding:4px 12px;scrollbar-width:none;touch-action:pan-x}#tira.ra{bottom:24px}#tira button{flex:none;font:inherit;font-weight:650;min-height:48px;padding:6px 14px;border-radius:10px;border:1.5px solid #6a4650;background:#1b0d12d9;color:#fff;cursor:pointer}#tira button[aria-pressed=true]{background:#fff;color:#1b0d12}
 @media(min-width:861px){#tira:not(.ra){display:none}}@media(max-width:860px){#b{display:none}model-viewer{height:72dvh}}
 </style></head><body>
-<main><model-viewer id="m" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="0.6" environment-image="neutral" exposure="1.1" interaction-prompt="none" min-camera-orbit="auto auto 4%" max-camera-orbit="auto auto 160%" min-field-of-view="6deg"><div id="bar"><button id="mas" aria-label="Acercar">+</button><button id="men" aria-label="Alejar">−</button><button id="con" aria-pressed="false">Con mi tema</button></div><div id="tira" role="group" aria-label="Elegir sistema"></div><p id="ay" hidden>Pellizcá con dos dedos para agrandar o achicar. Cerca del 100 % vuelve solo al tamaño real.</p><button slot="ar-button" id="ar">Ver en tamaño real</button></model-viewer></main>
+<main><model-viewer id="m" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="0.6" environment-image="neutral" exposure="1.1" interaction-prompt="none" min-camera-orbit="auto auto 4%" max-camera-orbit="auto auto 160%" min-field-of-view="6deg"><div id="bar"><button id="mas" aria-label="Acercar">+</button><button id="men" aria-label="Alejar">−</button><button id="modo" aria-pressed="true">Juntar</button></div><div id="tira" role="group" aria-label="Elegir sistema"></div><p id="car" role="status" hidden>Cargando…</p><p id="ay" hidden>Pellizcá con dos dedos para agrandar o achicar. Cerca del 100 % vuelve solo al tamaño real.</p><button slot="ar-button" id="ar">Ver en tamaño real</button></model-viewer></main>
 <aside><p><a href="./#mapas">Volver al plan</a></p><h1>Cuerpo en tamaño real</h1><p id="d" aria-live="polite"></p>
 <div class="row" id="b"></div>
 <p id="no" role="status" hidden></p>
-<div id="pc" hidden><h2>Abrilo en el celular</h2><img id="qr" alt="Código QR de este modelo"><p class="nota">Apuntá la cámara a este código y tocá el enlace que aparece. <a href="pdf/codigos-tamano-real.pdf" target="_blank" rel="noopener">Imprimir todos los códigos</a></p></div>
-<h2>Cómo se usa</h2><ol><li>Tocá «Ver en tamaño real» y permití el uso de la cámara.</li><li>Mové despacio el celular apuntando al piso o a la mesa, con buena luz.</li><li>Cuando aparece el modelo, arrastralo para ubicarlo y girarlo. Caminá alrededor para verlo de cada lado.</li><li>Para agrandarlo o achicarlo, pellizcá con dos dedos. También podés acercarte caminando.</li><li>Tocá otro sistema para cambiar los órganos. Si con la cámara abierta no ves los botones, salí, elegí el sistema y volvé a entrar.</li></ol>
-<p class="nota" style="margin-top:12px">Para el cuerpo entero dejá unos 2 metros libres. El cuerpo mide 1,72 m y siempre se ve entero, con la piel transparente. «Con mi tema» suma circulatorio y respiratorio al sistema elegido. Arranca siempre en tamaño real; si lo cambiaste, salí y volvé a entrar para recuperarlo. Los modelos no llevan nombres. No se incluyen el nervio frénico ni los vasos linfáticos.</p>
+<div id="pc" hidden><h2>Abrilo en el celular</h2><img id="qr" alt="Código QR de lo que elegiste"><p class="nota">Apuntá la cámara a este código y tocá el enlace que aparece. <a href="pdf/codigos-tamano-real.pdf" target="_blank" rel="noopener">Imprimir un código por sistema</a></p></div>
+<h2>Cómo se usa</h2><ol><li>Tocá «Ver en tamaño real» y permití el uso de la cámara.</li><li>Mové despacio el celular apuntando al piso o a la mesa, con buena luz.</li><li>Cuando aparece el modelo, arrastralo para ubicarlo y girarlo. Caminá alrededor para verlo de cada lado.</li><li>Para agrandarlo o achicarlo, pellizcá con dos dedos. También podés acercarte caminando.</li><li>Tocá los sistemas para prenderlos y apagarlos: podés ver uno, varios o todos. Con «Juntar» apagado, cada toque muestra uno solo.</li><li>Si con la cámara abierta no ves los botones, salí, elegí los sistemas y volvé a entrar.</li></ol>
+<p class="nota" style="margin-top:12px">Para el cuerpo entero dejá unos 2 metros libres. El cuerpo mide 1,72 m y siempre se ve entero, con la piel transparente. Arranca siempre en tamaño real; si lo cambiaste, salí y volvé a entrar para recuperarlo. Los modelos no llevan nombres. No se incluyen el nervio frénico ni los vasos linfáticos.</p>
 <p class="nota">Cuerpo masculino. Los pulmones y la tiroides son aproximados. Modelos: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, preparados por Human Atlas y Dagno; hígado, vía open-anatomy-3d, CC BY 4.0; simplificados y coloreados. Médula y nervios: <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (G. Kervyn y M. Zielinski), vía Anatomed, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, adaptados a este cuerpo.</p></aside>
+<script src="3d/ar/qrcode.js"></script>
 <script>
 const L={
-tema:['Mi tema','Circulatorio y respiratorio juntos.'],
-circulatorio:['Circulatorio','Corazón, arterias y venas.'],
-respiratorio:['Respiratorio','Laringe, tráquea, bronquios, pulmones y diafragma.'],
-nervioso:['Nervioso','Encéfalo, médula espinal y principales nervios.'],
-endocrino:['Endocrino','Hipófisis, pineal, tiroides, timo, suprarrenales, páncreas y testículos.'],
-linfatico:['Linfático','Timo y bazo. El modelo no incluye los nódulos ni los vasos linfáticos.'],
-digestivo:['Digestivo','Lengua, glándulas salivales, faringe, esófago, estómago, hígado, vesícula, páncreas e intestinos.'],
-urinario:['Urinario','Riñones, uréteres, vejiga y uretra.'],
-reproductor:['Reproductor','Testículos, epidídimos, conductos deferentes, vesículas seminales, próstata y pene.'],
-muscular:['Muscular','Músculos del cuerpo; el modelo no incluye los de la cara. Con tu tema se ven solo los del lado izquierdo, para no taparlo.'],
-esqueletico:['Esquelético','Los huesos de todo el cuerpo.'],
-tegumentario:['Tegumentario','La piel que cubre todo el cuerpo.']};
-const VIEJOS={'tema-nervioso':['nervioso',1],'tema-esqueleto':['esqueletico',1],corazon:['circulatorio',0]},SOLOS=['tema','circulatorio','respiratorio','tegumentario'];
-const $=i=>document.getElementById(i),m=$('m');let ayv=false,act='tema',con=false,pide='';
-$('b').innerHTML=$('tira').innerHTML=Object.keys(L).map(k=>`<button data-k="${k}">${L[k][0]}</button>`).join('');
-function centra(){const t=$('tira'),b=t.querySelector(`[data-k=${act}]`);t.scrollLeft=b.offsetLeft-(t.clientWidth-b.offsetWidth)/2}
-function ver(k){act=k;const j=con&&!SOLOS.includes(k);pide=`3d/ar/${k}${j?'-tema':''}.glb?v=3`;m.src=pide;m.alt='Cuerpo entero con piel. '+L[k][1];$('con').hidden=SOLOS.includes(k);$('con').setAttribute('aria-pressed',con);
-$('d').textContent=L[k][1]+(j?' Junto con circulatorio y respiratorio.':'');$('qr').src=`3d/ar/qr-${k}.svg`;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));centra();history.replaceState(null,'','?m='+k+(j?'&t=1':''))}
-$('b').onclick=$('tira').onclick=e=>{const k=e.target.dataset.k;if(k)ver(k)};$('con').onclick=()=>{con=!con;ver(act)};
-{const p=new URLSearchParams(location.search);let q=p.get('m');con=p.has('t');if(Object.hasOwn(VIEJOS,q)){con=!!VIEJOS[q][1];q=VIEJOS[q][0]}m.cameraOrbit='0deg 85deg auto';ver(Object.hasOwn(L,q)?q:'tema')}
+circulatorio:['Circulatorio','corazón, arterias y venas',['circulatorio']],
+respiratorio:['Respiratorio','laringe, tráquea, bronquios, pulmones y diafragma',['respiratorio','diafragma']],
+nervioso:['Nervioso','encéfalo, médula espinal y principales nervios',['nervioso']],
+endocrino:['Endocrino','hipófisis, pineal, tiroides, timo, suprarrenales, páncreas y testículos',['glandulas','timo','pancreas','testiculos']],
+linfatico:['Linfático','timo y bazo; el modelo no incluye los nódulos ni los vasos linfáticos',['timo','bazo']],
+digestivo:['Digestivo','lengua, glándulas salivales, faringe, esófago, estómago, hígado, vesícula, páncreas e intestinos',['digestivo','pancreas']],
+urinario:['Urinario','riñones, uréteres, vejiga y uretra',['urinario']],
+reproductor:['Reproductor','testículos, epidídimos, conductos deferentes, vesículas seminales, próstata y pene',['reproductor','testiculos']],
+esqueletico:['Esquelético','los huesos de todo el cuerpo',['huesos','calota']],
+muscular:['Muscular','músculos del cuerpo; el modelo no incluye los de la cara',['musculos-izq','musculos-der','diafragma']],
+tegumentario:['Tegumentario','la piel que cubre todo el cuerpo',['piel-opaca']]};
+const TEMA=['circulatorio','respiratorio'],TODOS=Object.keys(L).filter(k=>k!=='tegumentario'),JUEGOS={todos:['Todos',TODOS],tema:['Mi tema',TEMA]};
+const VIEJOS={'tema-nervioso':[...TEMA,'nervioso'],'tema-esqueleto':[...TEMA,'esqueletico'],corazon:['circulatorio']};
+const $=i=>document.getElementById(i),m=$('m');let ayv=false,sel=[],juntar=true,turno=0,url='',simple=false;const bufs={};
+$('b').innerHTML=$('tira').innerHTML=Object.keys(JUEGOS).map(k=>`<button data-j="${k}">${JUEGOS[k][0]}</button>`).join('')+Object.keys(L).map(k=>`<button data-k="${k}">${L[k][0]}</button>`).join('');
+const igual=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+// qué capas van juntas, sin repetir órganos ni tapar lo de adentro
+function capas(){if(igual(sel,['tegumentario']))return['piel-opaca'];const c=new Set(sel.flatMap(k=>L[k][2]));c.delete('piel-opaca');if(sel.length>1)c.delete('musculos-der');if(sel.includes('nervioso'))c.delete('calota');return[...c,'piel']}
+function baja(n){return bufs[n]??=fetch(`3d/ar/capas/${n}.glb?v=1`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete bufs[n];throw e})}
+// une varios GLB en uno solo
+function une(bs){const o={asset:{version:'2.0'},scene:0,scenes:[{nodes:[]}],nodes:[],meshes:[],materials:[],accessors:[],bufferViews:[],buffers:[]},bin=[];let off=0;
+ for(const b of bs){const d=new DataView(b),n=d.getUint32(12,true),g=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,n))),x=new Uint8Array(b,28+n,d.getUint32(20+n,true)),N=o.nodes.length,M=o.meshes.length,T=o.materials.length,A=o.accessors.length,V=o.bufferViews.length;
+  for(const v of g.bufferViews)o.bufferViews.push({...v,buffer:0,byteOffset:(v.byteOffset||0)+off});
+  for(const a of g.accessors)o.accessors.push({...a,bufferView:a.bufferView+V});
+  o.materials.push(...g.materials);
+  for(const e of g.meshes)o.meshes.push({...e,primitives:e.primitives.map(p=>({...p,indices:p.indices+A,material:p.material+T,attributes:Object.fromEntries(Object.entries(p.attributes).map(([k,i])=>[k,i+A]))}))});
+  for(const e of g.nodes){const q={...e};if(q.mesh!=null)q.mesh+=M;if(q.children)q.children=q.children.map(i=>i+N);o.nodes.push(q)}
+  o.scenes[0].nodes.push(...g.scenes[g.scene||0].nodes.map(i=>i+N));bin.push(x);off+=x.length;const z=-off&3;if(z){bin.push(new Uint8Array(z));off+=z}}
+ o.buffers=[{byteLength:off}];let t=new TextEncoder().encode(JSON.stringify(o));const p=-t.length&3,h=new DataView(new ArrayBuffer(20)),h2=new DataView(new ArrayBuffer(8));
+ [0x46546C67,2,28+t.length+p+off,t.length+p,0x4E4F534A].forEach((v,i)=>h.setUint32(i*4,v,true));h2.setUint32(0,off,true);h2.setUint32(4,0x004E4942,true);
+ return new Blob([h,t,' '.repeat(p),h2,...bin],{type:'model/gltf-binary'})}
+function centra(){const t=$('tira'),b=t.querySelector('[aria-pressed=true]');if(!b)return;const a=b.offsetLeft-t.scrollLeft;if(a<0||a+b.offsetWidth>t.clientWidth)t.scrollLeft=b.offsetLeft-(t.clientWidth-b.offsetWidth)/2}
+function texto(){const l=sel.map(k=>L[k][0].toLowerCase());let t;if(!sel.length)t='Solo el cuerpo con la piel. Tocá los sistemas que quieras ver.';else if(sel.length===1){t=L[sel[0]][1];t=t[0].toUpperCase()+t.slice(1)+'.'}else{t=(igual(sel,TODOS)?'Todos los sistemas':'Se ven juntos: '+l.slice(0,-1).join(', ')+' y '+l.at(-1))+'.';
+ if(sel.includes('muscular'))t+=' De los músculos se ve solo el lado izquierdo, para no tapar lo demás.'}
+ if(sel.includes('esqueletico')&&sel.includes('nervioso'))t+=' El cráneo está abierto para que se vea el encéfalo.';return t}
+async function ver(n){sel=Object.keys(L).filter(k=>n.includes(k));if(sel.length>1)sel=sel.filter(k=>k!=='tegumentario');const id=igual(sel,TEMA)?'tema':igual(sel,TODOS)?'todos':sel.join(','),t=++turno;
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',sel.includes(b.dataset.k)));document.querySelectorAll('[data-j]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===id));$('modo').setAttribute('aria-pressed',juntar);
+ $('d').textContent=texto();m.alt='Cuerpo entero con piel. '+texto();history.replaceState(null,'','?m='+(id||'piel'));
+ {const q=qrcode(0,'M');q.addData('https://cesar385.github.io/biologia-humana/ar.html?m='+(id||'piel'));q.make();$('qr').src=q.createDataURL(6,12)}
+ if(simple&&(sel.length===1||id==='tema')){m.setAttribute('ar-modes','scene-viewer');m.src=`3d/ar/${id}.glb?v=3`;return}
+ if(simple)m.setAttribute('ar-modes','webxr');
+ $('car').hidden=false;try{const bs=await Promise.all(capas().map(baja));if(t!==turno)return;const v=url;url=URL.createObjectURL(une(bs));m.src=url;if(v)setTimeout(()=>URL.revokeObjectURL(v),30000)}catch(e){if(t===turno){$('car').hidden=true;no('No se pudo cargar el modelo. Revisá la conexión y volvé a tocar el sistema.')}}}
+$('b').onclick=$('tira').onclick=e=>{const{k,j}=e.target.dataset;if(j)ver(j==='todos'&&igual(sel,TODOS)?[]:JUEGOS[j][1]);else if(k)ver(k==='tegumentario'?(sel.includes(k)?[]:[k]):sel.includes(k)?sel.filter(x=>x!==k):juntar?[...sel,k]:[k])};
+$('modo').onclick=()=>{juntar=!juntar;$('modo').setAttribute('aria-pressed',juntar);if(!juntar&&sel.length>1)ver([sel.at(-1)])};
+addEventListener('DOMContentLoaded',async()=>{const p=new URLSearchParams(location.search),q=p.get('m')||'tema';let n=JUEGOS[q]?.[1]||VIEJOS[q]||q.split(',').filter(k=>Object.hasOwn(L,k));if(!n.length&&q!=='piel')n=TEMA;if(p.has('t'))n=[...TEMA,...n];
+ // Android sin WebXR usa otra app, que solo abre modelos ya armados
+ if(/android/i.test(navigator.userAgent))simple=!(await navigator.xr?.isSessionSupported('immersive-ar').catch(()=>false));
+ m.cameraOrbit='0deg 85deg auto';ver(n)});
 const cel=matchMedia('(pointer:coarse)').matches;$('pc').hidden=cel;
 $('mas').onclick=()=>m.zoom(3);$('men').onclick=()=>m.zoom(-3);for(const x of['bar','tira'])$(x).addEventListener('beforexrselect',e=>e.preventDefault());
 function no(t){$('no').textContent=t;$('no').hidden=false}
-m.addEventListener('load',()=>{centra();window.listo=(window.listo||0)+1;$('no').hidden=true;if(cel&&!m.canActivateAR)setTimeout(()=>{if(!m.canActivateAR)no('Este celular o navegador no permite ver el modelo en tu espacio. En Android probá con Chrome y los Servicios de Google Play para RA; en iPhone, con Safari. Igual podés girarlo acá.')},1500)});
+m.addEventListener('load',()=>{centra();$('car').hidden=true;window.listo=(window.listo||0)+1;$('no').hidden=true;if(cel&&!m.canActivateAR)setTimeout(()=>{if(!m.canActivateAR)no(simple&&sel.length>1?'En este celular las combinaciones se ven solo en pantalla. Para verlas en tu espacio, elegí un sistema solo o «Mi tema».':'Este celular o navegador no permite ver el modelo en tu espacio. En Android probá con Chrome y los Servicios de Google Play para RA; en iPhone, con Safari. Igual podés girarlo acá.')},1500)});
 m.addEventListener('error',()=>no('No se pudo cargar el modelo. Revisá la conexión y volvé a abrir la página.'));
 m.addEventListener('ar-status',e=>{const s=e.detail.status;if(s!=='failed'){const en=s!=='not-presenting';$('mas').hidden=$('men').hidden=en;$('tira').classList.toggle('ra',en);$('ay').hidden=s!=='object-placed'||ayv;if(s==='object-placed'){ayv=true;setTimeout(()=>$('ay').hidden=true,6000)}if(!en)ayv=false}if(e.detail.status==='failed')no('No se pudo abrir la cámara en tamaño real. Revisá el permiso de cámara y volvé a intentar.')});
 </script>
